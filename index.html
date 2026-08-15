@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TAC - The Artists' Cafe</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <!-- Mobile Frame Simulation -->
+    <div class="mobile-frame">
+        <div class="screen-content" id="scroll-container">
+            
+            <!-- 1. Top Header Container -->
+            <header class="hero-header">
+                <div class="top-nav">
+                    <button class="icon-btn">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="logo">
+                        <h2 class="cafe-name">Tac Cafe</h2>
+                    </div>
+                    <div style="width: 40px;"></div> <!-- Spacer for flex alignment -->
+                </div>
+
+                <div class="hero-content">
+                    <div class="banner-carousel">
+                        <img src="Banner-1.jpg" alt="Banner 1" class="banner-image">
+                        <img src="Banner-2.jpg" alt="Banner 2" class="banner-image">
+                        <img src="Banner-3.jpg" alt="Banner 3" class="banner-image">
+                    </div>
+                    
+                    <div class="carousel-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    
+                    <div class="hero-text">
+                        <h1>Launch Your Smart Digital Menu Today</h1>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 2. Main Content -->
+            <main class="main-content">
+                
+                <!-- Sentinel for detecting when nav becomes sticky -->
+                <div id="nav-sentinel" style="position: absolute; top: 0; width: 100%; height: 1px; visibility: hidden; pointer-events: none;"></div>
+
+                <!-- Secondary Content Container (Sticky Elements) -->
+                <div class="sticky-nav-wrapper" id="sticky-nav">
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" placeholder="Search food, drink, desserts" />
+                    </div>
+                    
+                    <div class="category-chips" id="category-chips">
+                        <div class="active-bubble" id="active-bubble"></div>
+                        <div class="chip-item active" data-target="recommended">
+                            <div class="chip-circle"><i data-lucide="layout-grid"></i></div>
+                            <span class="chip-label">All</span>
+                        </div>
+                        <div class="chip-item" data-target="bites">
+                            <div class="chip-circle">
+                                <i data-lucide="star"></i>
+                            </div>
+                            <span class="chip-label">Bites</span>
+                        </div>
+                        <div class="chip-item" data-target="wings">
+                            <div class="chip-circle">
+                                <i data-lucide="drumstick"></i>
+                            </div>
+                            <span class="chip-label">Wings</span>
+                        </div>
+                        <div class="chip-item" data-target="burgers">
+                            <div class="chip-circle">
+                                <i data-lucide="sandwich"></i>
+                            </div>
+                            <span class="chip-label">Burgers</span>
+                        </div>
+                        <div class="chip-item" data-target="sandwiches">
+                            <div class="chip-circle">
+                                <i data-lucide="sandwich"></i>
+                            </div>
+                            <span class="chip-label">Sandwiches</span>
+                        </div>
+                        <div class="chip-item" data-target="fries">
+                            <div class="chip-circle">
+                                <i data-lucide="flame"></i>
+                            </div>
+                            <span class="chip-label">Loaded Fries</span>
+                        </div>
+                        <div class="chip-item" data-target="momos">
+                            <div class="chip-circle">
+                                <i data-lucide="circle-dashed"></i>
+                            </div>
+                            <span class="chip-label">Momos</span>
+                        </div>
+                        <div class="chip-item" data-target="pasta">
+                            <div class="chip-circle">
+                                <i data-lucide="chef-hat"></i>
+                            </div>
+                            <span class="chip-label">Pasta</span>
+                        </div>
+                        <div class="chip-item" data-target="misc">
+                            <div class="chip-circle">
+                                <i data-lucide="package"></i>
+                            </div>
+                            <span class="chip-label">Wraps & More</span>
+                        </div>
+                        <div class="chip-item" data-target="beverages">
+                            <div class="chip-circle">
+                                <i data-lucide="cup-soda"></i>
+                            </div>
+                            <span class="chip-label">Beverages</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Main Menu List -->
+                <div class="menu-list">
+                    
+                    <!-- Recommended Section (Image Carousel) -->
+                    <section id="recommended" class="menu-section">
+                        <h2 class="section-title">Recommended <span class="line"></span></h2>
+                        <div class="food-carousel">
+                            <div class="food-card">
+                                <div class="card-image-wrap">
+                                    <div class="discount-tag">20% OFF</div>
+                                    <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=400&q=80" alt="Pizza">
+                                </div>
+                                <div class="card-content">
+                                    <div class="type-icon veg"></div>
+                                    <h3 class="food-title">Melts 3 Course Meal for 2</h3>
+                                    <div class="price-row">
+                                        <span class="price">₹199</span>
+                                        <span class="old-price">₹250</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="food-card">
+                                <div class="card-image-wrap">
+                                    <div class="discount-tag">25% OFF</div>
+                                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80" alt="Combo">
+                                </div>
+                                <div class="card-content">
+                                    <div class="type-icon non-veg"></div>
+                                    <h3 class="food-title">Buy 1, Get 3 Free</h3>
+                                    <div class="price-row">
+                                        <span class="price">₹500</span>
+                                        <span class="old-price">₹1000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="food-card">
+                                <div class="card-image-wrap">
+                                    <div class="discount-tag">15% OFF</div>
+                                    <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=400&q=80" alt="Garlic Bread">
+                                </div>
+                                <div class="card-content">
+                                    <div class="type-icon veg"></div>
+                                    <h3 class="food-title">Cheesy Garlic Bread</h3>
+                                    <div class="price-row">
+                                        <span class="price">₹149</span>
+                                        <span class="old-price">₹175</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="food-card">
+                                <div class="card-image-wrap">
+                                    <div class="discount-tag">10% OFF</div>
+                                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="Burger">
+                                </div>
+                                <div class="card-content">
+                                    <div class="type-icon non-veg"></div>
+                                    <h3 class="food-title">Classic Chicken Burger</h3>
+                                    <div class="price-row">
+                                        <span class="price">₹249</span>
+                                        <span class="old-price">₹279</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Bites Section -->
+                    <section id="bites" class="menu-section">
+                        <h2 class="section-title">Bites <span class="line"></span></h2>
+                        <div class="menu-card">
+                            <div class="menu-card-watermark"><i data-lucide="star"></i></div>
+                            <div class="menu-card-list">
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">No Story Fries<em style="font-weight:normal; font-size:14px; color:#5c5346;">(French fries)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹140<br>Air Fried: ₹170</span>
+                                    </div>
+                                    <p class="menu-item-desc">No twist, no turn. Just really good fries.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Masala Mood Fries<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Masala fries)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹160<br>Air Fried: ₹190</span>
+                                    </div>
+                                    <p class="menu-item-desc">Not too calm, not too loud. Just the right kind of spicy chaos.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Melt Bites<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Potato cheese balls, 10 nos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹170<br>Air Fried: ₹200</span>
+                                    </div>
+                                    <p class="menu-item-desc">Small, crisp potato bites filled with flowing cheese — light crunch, heavy comfort.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Chicken Comets<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Chicken cheese balls, 10 nos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹175<br>Air Fried: ₹205</span>
+                                    </div>
+                                    <p class="menu-item-desc">Hot, golden, and gone in seconds — cheesy chicken chaos in every bite.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Crisp Cuts<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Chicken strips, 5 nos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹200<br>Air Fried: ₹230</span>
+                                    </div>
+                                    <p class="menu-item-desc">Clean cuts, loud crunch, tender inside — simple, sharp, satisfying.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Nug Life<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Chicken nuggets, 7 nos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹170<br>Air Fried: ₹200</span>
+                                    </div>
+                                    <p class="menu-item-desc">No plans, no control, just crispy, juicy nuggets disappearing one by one.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Garlic Scene<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Chicken garlic finger, 7 nos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹180<br>Air Fried: ₹210</span>
+                                    </div>
+                                    <p class="menu-item-desc">Enters strong, leaves a mark — crispy chicken with serious garlic energy.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Deep Fry Drama<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Broasted chicken)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">2 pcs: ₹240 (Air ₹270)<br>4 pcs: ₹460 (Air ₹490)<br>6 pcs: ₹680 (Air ₹710)</span>
+                                    </div>
+                                    <p class="menu-item-desc">Crispy outside, juicy chaos inside, no subtlety, no regrets.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Chicken Wings Section -->
+                    <section id="wings" class="menu-section">
+                        <h2 class="section-title">Chicken Wings <span class="line"></span></h2>
+                        <div class="menu-card">
+                            <div class="menu-card-watermark"><i data-lucide="drumstick"></i></div>
+                            <div class="menu-card-list">
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Crunch Act<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Hot and crispy chicken wings, 5 nos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹220<br>Air Fried: ₹250</span>
+                                    </div>
+                                    <p class="menu-item-desc">A loud, satisfying performance of crisp and flavour. Each wing hits with a perfect crackle, followed by tender, juicy notes that linger.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Wing it Right<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Honey glazed chicken wings, 5 nos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹280<br>Air Fried: ₹310</span>
+                                    </div>
+                                    <p class="menu-item-desc">Golden, crispy wings brushed with a glossy honey glaze that balances sweet and savoury in perfect concoction.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Cheesy Performance Wings<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Cheese infused chicken wings, 5 nos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Normal: ₹320<br>Air Fried: ₹350</span>
+                                    </div>
+                                    <p class="menu-item-desc">The show doesn't end here. Crispy wings loaded with melted cheese that keeps pulling you back for more. Sticky fingers, happy soul.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Golden Rival Strips<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Honey glazed chicken strips)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">270</span>
+                                    </div>
+                                    <p class="menu-item-desc">Crispy chicken strips glazed in that same irresistible honey magic. Built to rival the wings, less mess, more control, but just as hard to resist.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Sweet Heat Riot<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Honey chilli potato)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Vegetable: 180<br>Chicken: 240</span>
+                                    </div>
+                                    <p class="menu-item-desc">Crispy golden bites tossed in a glossy honey-chilli glaze, where sweetness meets a playful kick of heat.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Burgers Section -->
+                    <section id="burgers" class="menu-section">
+                        <h2 class="section-title">Burgers <span class="line"></span></h2>
+                        <div class="menu-card">
+                            <div class="menu-card-watermark"><i data-lucide="sandwich"></i></div>
+                            <div class="menu-card-list">
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Green Scene<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Veg burger)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">160</span>
+                                    </div>
+                                    <p class="menu-item-desc">All the right layers; fresh, crunchy, and quietly satisfying.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Bun Intended<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Chicken cheese burger)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">190</span>
+                                    </div>
+                                    <p class="menu-item-desc">Crispy chicken tucked into soft buns with cheese.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Method Burger<em style="font-weight:normal; font-size:14px; color:#5c5346;">(TAC Special Chicken Burger)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">260</span>
+                                    </div>
+                                    <p class="menu-item-desc">Made in-house with minced chicken and a whole egg, juicy, hearty, and a little dramatic.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Smash Scene<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Smashed Chicken Burger)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Single Patty: 280<br>Double Patty: 380</span>
+                                    </div>
+                                    <p class="menu-item-desc">Pressed, seared, and unapologetically bold.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Beefed Up Act<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Smashed Beef Burger)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Single Patty: 380<br>Double Patty: 460</span>
+                                    </div>
+                                    <p class="menu-item-desc">Big, bold, and fully committed to the role.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Jam Session<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Beef Bacon Jam with Smashed Beef Burger)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">480</span>
+                                    </div>
+                                    <p class="menu-item-desc">Sweet smoky beef bacon jam and a perfect smash come together.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The 3/6 Act Structure<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Mini Burgers)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">3 nos (Veg: 165<br>Chkn: 180)<br>6 nos (Veg: 320<br>Chkn: 350)</span>
+                                    </div>
+                                    <p class="menu-item-desc">Soft buns holding your choice of a hearty veg or juicy chicken patty.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Sandwiches Section -->
+                    <section id="sandwiches" class="menu-section">
+                        <h2 class="section-title">Sandwiches <span class="line"></span></h2>
+                        <div class="menu-card">
+                            <div class="menu-card-watermark"><i data-lucide="sandwich"></i></div>
+                            <div class="menu-card-list">
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Usual Stack<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Chicken sandwich)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">180</span>
+                                    </div>
+                                    <p class="menu-item-desc">You've had it before, you'll want it again. Crispy, warm, reliable.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Garden Stack<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Veg sandwich)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">150 (Add paneer: 200)</span>
+                                    </div>
+                                    <p class="menu-item-desc">Fresh, crunchy layers tucked into soft bread. Clean, simple, and easy on the mood.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Breadwinner<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Cheesy beef sandwich)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">230</span>
+                                    </div>
+                                    <p class="menu-item-desc">Big on beef, heavy on cheese, and somehow holding everything together. Feeds you better than most relationships do.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Loaded Fries Section -->
+                    <section id="fries" class="menu-section">
+                        <h2 class="section-title">Loaded Fries <span class="line"></span></h2>
+                        <div class="menu-card">
+                            <div class="menu-card-watermark"><i data-lucide="flame"></i></div>
+                            <div class="menu-card-list">
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Veg Heap<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Veg loaded fries)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">180 (Paneer add on: 50)</span>
+                                    </div>
+                                    <p class="menu-item-desc">A generous pile of fries loaded with creamy, crunchy, saucy goodness.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Chicken Overload<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Chicken loaded fries)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">240</span>
+                                    </div>
+                                    <p class="menu-item-desc">Golden fries stacked with juicy chicken and layers of saucy goodness.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Beef Overload<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Beef loaded fries)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">280</span>
+                                    </div>
+                                    <p class="menu-item-desc">Fries stacked high with juicy beef and indulgent sauce.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Meat Meet Overload<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Chicken+Beef loaded fries)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">300</span>
+                                    </div>
+                                    <p class="menu-item-desc">Chicken meets beef over a bed of golden fries.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Melt Overload<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Mac & cheese loaded fries, veg)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">300</span>
+                                    </div>
+                                    <p class="menu-item-desc">A full pour of creamy mac and cheese over golden fries.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Full Comfort Crash<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Mac & Cheese loaded fries, chicken)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">335</span>
+                                    </div>
+                                    <p class="menu-item-desc">Cheesy mac, loaded fries, and tender chicken.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Beefed Up Comfort<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Mac & cheese beef loaded fries)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">365</span>
+                                    </div>
+                                    <p class="menu-item-desc">Mac and cheese meets loaded fries, finished with rich, savoury beef.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Loaded to the Core<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Mac & cheese, chicken & beef loaded fries)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">400</span>
+                                    </div>
+                                    <p class="menu-item-desc">Fries stacked with mac, chicken, beef, and melt.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Momos Section -->
+                    <section id="momos" class="menu-section">
+                        <h2 class="section-title">Momos <span class="line"></span></h2>
+                        <div class="menu-card">
+                            <div class="menu-card-watermark"><i data-lucide="circle-dashed"></i></div>
+                            <div class="menu-card-list">
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Green Harmony<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Veg momos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Steamed: 100<br>Fried: 130</span>
+                                    </div>
+                                    <p class="menu-item-desc">Delicate folds of dough cradling a garden of flavours, gently steamed to perfection.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Paneer Soliloquy<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Paneer momos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Steamed: 170<br>Fried: 200</span>
+                                    </div>
+                                    <p class="menu-item-desc">Soft paneer wrapped in delicate dough, mildly spiced embrace.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Backstage Chicken Bites<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Chicken momos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Steamed: 125<br>Fried: 155</span>
+                                    </div>
+                                    <p class="menu-item-desc">Perfectly wrapped parcels of spiced chicken, where texture and flavour come together in harmony.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Flames of the Fold<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Spicy chicken momos)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Steamed: 135<br>Fried: 165</span>
+                                    </div>
+                                    <p class="menu-item-desc">A fiery composition that unfolds with bold heat and layered spiced chicken.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Pasta Section -->
+                    <section id="pasta" class="menu-section">
+                        <h2 class="section-title">Pasta <span class="line"></span></h2>
+                        <div class="menu-card">
+                            <div class="menu-card-watermark"><i data-lucide="chef-hat"></i></div>
+                            <div class="menu-card-list">
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Pasta La Vista<em style="font-weight:normal; font-size:14px; color:#5c5346;">(White cheese sauce pasta)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Vegetable: 220<br>Chicken: 270</span>
+                                    </div>
+                                    <p class="menu-item-desc">Where sweet, slow-cooked onions melt into a sea of cheese. Warm, deep, and gently lingering, finished with chicken and vegetable</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The Rosé Reverie<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Tomato base pasta)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Vegetable: 200<br>Chicken: 250</span>
+                                    </div>
+                                    <p class="menu-item-desc">A dreamy balance of sweet tomato and soft cream. Warm, mellow, and gently lingering.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Wraps & Potato Wedges & Maggi Section -->
+                    <section id="misc" class="menu-section">
+                        <h2 class="section-title">Wraps, Wedges & Maggi <span class="line"></span></h2>
+                        <div class="menu-card">
+                            <div class="menu-card-watermark"><i data-lucide="package"></i></div>
+                            <div class="menu-card-list">
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Lets wrap it up<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Tortilla wraps)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Chicken: 200<br>Paneer: 200<br>Beef: 240</span>
+                                    </div>
+                                    <p class="menu-item-desc">All the good stuff, rolled into one.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Cornfall Melt<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Potato wedge in cheese & corn sauce)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">230</span>
+                                    </div>
+                                    <p class="menu-item-desc">A slow fall of cheese and corn over crisp potato wedges.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Blush & Crunch<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Potato wedge in mayo and tomato mix sauce)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">220</span>
+                                    </div>
+                                    <p class="menu-item-desc">A rosy coat of cream and tang over crisp wedges.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">The OG Comfort Bowl<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Plain old Maggi)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">80</span>
+                                    </div>
+                                    <p class="menu-item-desc">No overthinking, no drama.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">Cheesy Maggi-nificent Mood<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Cheese Maggi)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">140</span>
+                                    </div>
+                                    <p class="menu-item-desc">A gooey upgrade to your comfort classic.</p>
+                                </div>
+                                <div class="menu-card-item">
+                                    <div class="menu-item-header">
+                                        <h3 class="menu-item-name">K-Drama Noodles<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Korean style Maggi)</em></h3>
+                                        <div class="menu-item-dots"></div>
+                                        <span class="menu-item-price">Egg: 180<br>Chicken: 260</span>
+                                    </div>
+                                    <p class="menu-item-desc">Where instant Maggi meets full-blown K-drama energy.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Beverages Section -->
+                    <section id="beverages" class="menu-section">
+                        <h2 class="section-title">Beverages <span class="line"></span></h2>
+                        <div class="menu-card">
+                            <div class="menu-card-watermark"><i data-lucide="cup-soda"></i></div>
+                            <div class="menu-card-list">
+
+<div class="subcategory-title">Hot Beverages - Tea</div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Plain Black</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹30<br>Healthy: ₹60</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Just Tea</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹45<br>Healthy: ₹75</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Quiet Green</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹50<br>Healthy: ₹110</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">The Elachi Fix</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹60<br>Healthy: ₹90</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Whispers of Ginger</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹62<br>Healthy: ₹92</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">A Cup of Raaga</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹65<br>Healthy: ₹95</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Limelight</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹50<br>Healthy: ₹80</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Kashmiri Kahwa Tea</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹50(N) ₹80(S)<br>Healthy: ₹80(N) ₹120(S)</span></div></div>
+
+<div class="subcategory-title">Coffee</div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Dark Matter</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹40<br>Healthy: ₹70</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">The Everyday Ritual</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹50<br>Healthy: ₹80</span></div></div>
+
+<div class="subcategory-title">Hot Chocolate</div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">The Writer's Block</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹180</span></div></div>
+
+<div class="subcategory-title" style="margin-top:40px;">Cold Beverages - Mojitos</div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">The Fresh Fix</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹160 - ₹180</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Golden Zest</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹160 - ₹180</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Strawberry Breeze</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹160 - ₹180</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Midnight Mojito</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹160 - ₹180</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">The Red Pour</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹160 - ₹180</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Peach Drift</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹160 - ₹180</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Sour Breeze</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹160 - ₹180</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Litchi Daydream</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹160 - ₹180</span></div></div>
+
+<div class="subcategory-title">Lime</div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Pulp Fiction</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹45<br>Healthy: ₹105</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Mint To Be</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹55<br>Healthy: ₹115</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">The Wake-Up Call</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹50<br>Healthy: ₹110</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Spark Plug</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹60<br>Healthy: ₹120</span></div></div>
+
+<div class="subcategory-title">Cold Coffee</div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Plot Twist</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹150<br>Healthy: ₹180</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Delicate Damage</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹170<br>Healthy: ₹200</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Smooth Criminal</h3><div class="menu-item-dots"></div><span class="menu-item-price">Normal: ₹180<br>Healthy: ₹210</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Identity Crisis<em style="font-weight:normal; font-size:14px; color:#5c5346;">(Mocha frappe)</em></h3><div class="menu-item-dots"></div><span class="menu-item-price">₹170</span></div></div>
+
+<div class="subcategory-title">Milkshakes & Others</div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Biscoff Indulgence</h3><div class="menu-item-dots"></div><span class="menu-item-price">Classic: ₹250<br>Strawberry Twist: ₹280</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">The White Wave</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹165</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">The Pink Pour</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹170</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Mango Flow</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹175</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Golden Hour Shake</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹170</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Cocoa Flow</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹180</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Tender Coconut Calm</h3><div class="menu-item-dots"></div><span class="menu-item-price">₹170</span></div></div>
+<div class="menu-card-item"><div class="menu-item-header"><h3 class="menu-item-name">Kombucha</h3><div class="menu-item-dots"></div><span class="menu-item-price">All flavors: ₹149</span></div></div>
+
+                            </div>
+                        </div>
+                    </section>
+                    <section class="menu-section">
+                        <div class="instagram-card">
+                            <div class="insta-icon"><i data-lucide="instagram"></i></div>
+                            <h3>Follow Us</h3>
+                            <p>Scan for latest updates</p>
+                            <div class="instagram-qr">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://www.instagram.com/tac_the_artists_cafe/?hl=en&color=8a3324&bgcolor=e8e2d6" alt="Instagram QR Code">
+                            </div>
+                            <a href="https://www.instagram.com/tac_the_artists_cafe/?hl=en" target="_blank" class="insta-link">@tac_the_artists_cafe</a>
+                        </div>
+                    </section>
+                    <section class="menu-section">
+                        <div class="review-card">
+                            <div class="review-icon"><i data-lucide="star"></i></div>
+                            <h3>Leave a Review</h3>
+                            <p>Tell us about your experience</p>
+                            <a href="https://g.page/review" target="_blank" class="review-btn">Write a Review</a>
+                        </div>
+                    </section>
+                    <!-- Footer -->
+                    <footer class="app-footer">
+                        <div class="footer-logo">
+                            <i data-lucide="pizza"></i>
+                        </div>
+                        <h3>TAC - The Artists' Cafe</h3>
+                        <p>Serving happiness, one slice at a time.</p>
+                        <div class="footer-bottom">
+                            &copy; 2026 TAC - The Artists' Cafe. All rights reserved.
+                        </div>
+                    </footer>
+                </div>
+            </main>
+        </div>
+    <!-- Food Detail Modal -->
+    <div class="food-modal-overlay" id="foodModal">
+        <div class="food-modal">
+            <button class="food-modal-close" id="foodModalClose">&times;</button>
+            <h2 class="food-modal-title" id="foodModalTitle"></h2>
+            <div class="food-modal-subtitle" id="foodModalSubtitle"></div>
+            <div class="food-modal-desc" id="foodModalDesc"></div>
+            <div class="food-modal-price" id="foodModalPrice"></div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
+
+
